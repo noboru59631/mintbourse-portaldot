@@ -1,0 +1,22 @@
+{
+  "name": "mintbourse-launch",
+  "version": "0.5.0",
+  "description": "Independent Portaldot V3 testnet token creation prototype",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node scripts/test.cjs && node scripts/test-dex.cjs && node scripts/test-studio.cjs",
+    "serve": "python3 -m http.server 4173 --directory dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.13.5",
+    "solc": "0.8.24"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2"
+  }
+}

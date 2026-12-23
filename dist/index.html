@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><title>MintBourse Launch</title>
+<meta name="description" content="Create fixed-supply ERC-20 tokens on Portaldot V3 Testnet with your own wallet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#top"><span class="mark">M</span><span>MINTBOURSE<span class="brand-sub">LAUNCH</span></span></a>
+  <nav data-i18n-aria="nav" aria-label="Navigation">
+    <a class="nav" href="studio.html"><span>⌂</span><span class="nav-text">Studio</span></a>
+    <a class="nav active" href="#launch"><span>＋</span><span class="nav-text" data-i18n="launch">Create token</span></a>
+    <a class="nav" href="dex.html"><span>⇄</span><span class="nav-text">DEX</span></a>
+    <a class="nav" href="#history"><span>▤</span><span class="nav-text" data-i18n="history">Launch history</span></a>
+    <a class="nav" href="#guide"><span>◇</span><span class="nav-text" data-i18n="guide">Guide &amp; specifications</span></a>
+  </nav>
+  <div class="aside-bottom"><div class="network"><i></i> Portaldot V3 Testnet</div><div class="muted small"><span data-i18n="testOnly">Testnet only</span><br><span data-i18n="noReal">No real assets are used.</span></div></div>
+</aside>
+<main id="top">
+<header class="header"><div class="mobile-brand"><span class="mark">M</span> MINTBOURSE</div><div class="header-network"><i id="rpc-dot"></i><span id="rpc-label">Checking RPC</span></div>
+<div class="language-switch" role="group" data-i18n-aria="language" aria-label="Interface language"><button id="lang-en" type="button" aria-pressed="true">EN</button><button id="lang-ja" type="button" aria-pressed="false">日本語</button></div>
+<button id="connect" class="secondary" type="button">Connect wallet</button></header>
+<section class="hero" id="launch">
+<div class="hero-content"><p class="eyebrow">PORTALDOT V3 / TESTNET</p><h1 data-i18n="hero">Create onchain assets.</h1><p class="muted" data-i18n="subtitle">Launch a fixed-supply ERC-20 from your own wallet.</p><a class="text-btn" href="studio.html" style="display:inline-block;margin-right:15px">MintBourse Studio</a><a class="text-btn" href="dex.html" style="display:inline-block;margin-top:8px">MintBourse DEX</a></div>
+<div class="hero-motif" aria-hidden="true"><div class="orbit o1"></div><div class="orbit o2"></div><div class="hero-coin">M</div></div>
+</section>
+<div id="notice" class="notice" role="status" aria-live="polite">Connect an EVM wallet (such as MetaMask) with testnet tPOTv3. You can configure your token before connecting.</div>
+<div class="workgrid">
+<section class="panel formpanel" aria-labelledby="settings-title">
+<div class="panel-heading"><h2 id="settings-title" data-i18n="settings">Token settings</h2><button class="text-btn" id="example" type="button" data-i18n="sample">Load test token</button></div>
+<div class="assistant-box"><label for="command" data-i18n="command">Command input</label><p class="small muted" data-i18n="commandHelp">Use the format below to populate the form. No external AI service is used.</p><div class="command-row"><input id="command" data-i18n-placeholder="commandPlaceholder" placeholder="Name | Symbol | Supply" maxlength="150"><button id="parse" class="secondary" type="button" data-i18n="apply">Apply</button></div><button class="text-btn small" id="commandExample" type="button" data-i18n="example">Example: MintBourse Test | MBTEST | 1000000</button></div>
+<form id="tokenForm">
+<label for="name" data-i18n="tokenName">Token name</label><input id="name" data-i18n-placeholder="namePlaceholder" placeholder="e.g. MintBourse Test" value="MintBourse Test" maxlength="64" required autocomplete="off">
+<div class="split"><div><label for="symbol" data-i18n="symbol">Symbol</label><input id="symbol" placeholder="MBTEST" value="MBTEST" maxlength="12" required autocomplete="off"></div><div><label for="decimals" data-i18n="decimals">Decimals</label><input id="decimals" value="18" disabled></div></div>
+<label for="supply" data-i18n="initialSupply">Initial supply</label><input id="supply" placeholder="1,000,000" value="1000000" inputmode="numeric" maxlength="16" required autocomplete="off"><p class="small muted" data-i18n="supplyHelp">Enter 1–1 trillion whole tokens. The connected wallet receives the full initial supply.</p>
+<div class="rule"></div>
+<div class="info-row"><span data-i18n="supplyType">Supply type</span><strong data-i18n="fixed">Fixed supply</strong></div>
+<div class="info-row"><span data-i18n="restrictedFunctions">Extra minting, freezing or tax</span><strong data-i18n="none">None</strong></div>
+<div class="info-row"><span data-i18n="liquidity">Liquidity pool</span><strong data-i18n="notCreated">Not created</strong></div>
+<button id="prepare" type="submit" class="primary" data-i18n="prepare">Review &amp; estimate gas</button>
+</form>
+</section>
+<section class="panel previewpanel" aria-labelledby="preview-title">
+<div class="panel-heading"><h2 id="preview-title" data-i18n="preview">Launch preview</h2><span class="tag" data-i18n="draft">Draft</span></div>
+<div class="token-visual"><div class="coin" id="initial">M</div><div><h2 id="prevName">MintBourse Test</h2><p id="prevSymbol" class="muted">MBTEST</p></div></div>
+<div class="amount-box"><div class="muted small" data-i18n="totalSupply">Total supply</div><div class="amount" id="prevSupply">1,000,000</div><div class="muted small" id="prevSupplySymbol">MBTEST</div></div>
+<div class="info-row"><span data-i18n="network">Network</span><strong>V3 Testnet</strong></div>
+<div class="info-row"><span data-i18n="standard">Standard</span><strong>ERC-20</strong></div>
+<div class="info-row stacked"><span data-i18n="recipient">Recipient</span><strong id="recipient">Not connected</strong></div>
+<div class="info-row stacked"><span data-i18n="balance">Testnet balance</span><strong id="walletBalance">Not checked</strong></div>
+<div class="info-row stacked"><span data-i18n="requiredFunds">Estimated required funds</span><strong id="estimate">Not checked</strong></div>
+<p class="small muted" data-i18n="estimateHelp">RPC estimates include runtime costs such as deposits and may differ from the final fee. Check your wallet before signing.</p>
+<div class="review" id="review" hidden>
+  <h3 data-i18n="finalReview">Final review before signing</h3>
+  <p id="reviewText"></p>
+  <label class="check"><input type="checkbox" id="consent"><span data-i18n="consent">I confirm this is testnet-only and that I have rights to use the token name and symbol.</span></label>
+  <button id="deploy" class="primary" type="button" data-i18n="deploy" disabled>Sign &amp; deploy in wallet</button>
+</div>
+<p class="small muted" data-i18n="noKeys">MintBourse never receives or stores private keys. Deployment requires your wallet signature.</p>
+</section>
+</div>
+<section class="panel history" id="history">
+<div class="panel-heading"><div><h2 data-i18n="history">Launch history</h2><p class="muted small" data-i18n="historyHelp">Transactions initiated in this browser are recorded locally.</p></div><button id="refresh" class="secondary" type="button" data-i18n="refresh">Check status</button></div><div id="records" class="empty">No launches yet.</div>
+</section>
+<section class="panel guide" id="guide"><h2 data-i18n="guide">Guide &amp; specifications</h2>
+<div class="guide-grid"><div><h3 data-i18n="walletGuide">Prepare your wallet</h3><p class="muted" data-i18n="walletGuideText">Add Portaldot V3 Testnet (420420777) and obtain test tPOTv3. An existing funded testnet EVM wallet can be used.</p><a href="https://github.com/ItsCogumellum/portaldot-v3-testnet-guide" target="_blank" rel="noopener" data-i18n="officialGuide">Official developer guide</a></div><div><h3 data-i18n="deployGuide">Review and launch</h3><p class="muted" data-i18n="deployGuideText">Configure, estimate, sign, then verify the receipt. Failed transactions are never automatically resubmitted.</p></div><div><h3 data-i18n="independent">Independent code</h3><p class="muted" data-i18n="independentText">Built with OpenZeppelin ERC-20 5.0.2 (MIT). Independent name and interface. Unaudited testnet prototype; no trading or DEX listing.</p><a href="assets/StudioToken.sol" target="_blank" rel="noopener" data-i18n="contract">Contract source</a> · <a href="assets/openzeppelin-LICENSE.txt" target="_blank" rel="noopener" data-i18n="license">License</a> · <a href="assets/ethers-LICENSE.md" target="_blank" rel="noopener">ethers</a><br><a href="assets/developer-guide.md" target="_blank" rel="noopener" data-i18n="docs">Developer documentation (EN)</a></div></div>
+</section><footer data-i18n="footer">© MintBourse · Independent, unofficial, testnet-only project</footer>
+</main></div>
+<script type="module" src="app.js"></script>
+</body></html>
